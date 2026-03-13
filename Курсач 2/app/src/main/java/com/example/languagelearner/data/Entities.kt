@@ -12,6 +12,7 @@ data class VocabItem(
     val languageTo: String,
     val example: String? = null,
     val isLearned: Boolean = false,
+    val category: String = "Базовые",
 )
 
 @Entity(tableName = "phrases")
@@ -22,6 +23,7 @@ data class Phrase(
     val context: String? = null,
     val languageFrom: String,
     val languageTo: String,
+    val category: String = "Общие",
 )
 
 @Entity(tableName = "grammar_lessons")
@@ -37,6 +39,11 @@ data class UserProfile(
     @PrimaryKey val id: Long = 1,
     val name: String = "Пользователь",
     val xp: Int = 0,
+    val email: String? = null,
+    val password: String? = null,
+    val isLoggedIn: Boolean = false,
+    val theme: String = "system", // system, light, dark, ocean
+    val fontScale: Float = 1.0f,
 )
 
 @Entity(tableName = "study_levels")

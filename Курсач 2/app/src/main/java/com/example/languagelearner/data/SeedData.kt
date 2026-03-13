@@ -12,6 +12,7 @@ object SeedData {
                 languageFrom = "en",
                 languageTo = "ru",
                 example = "Hello, how are you?",
+                category = "Базовые фразы",
             ),
             VocabItem(
                 term = "thank you",
@@ -19,6 +20,7 @@ object SeedData {
                 languageFrom = "en",
                 languageTo = "ru",
                 example = "Thank you for your help!",
+                category = "Вежливость",
             ),
             VocabItem(
                 term = "book",
@@ -26,6 +28,7 @@ object SeedData {
                 languageFrom = "en",
                 languageTo = "ru",
                 example = "This book is interesting.",
+                category = "Учёба",
             ),
         )
 
@@ -35,12 +38,14 @@ object SeedData {
                 translation = "Где ближайшая автобусная остановка?",
                 languageFrom = "en",
                 languageTo = "ru",
+                category = "Путешествия",
             ),
             Phrase(
                 text = "I would like a cup of coffee.",
                 translation = "Я бы хотел чашку кофе.",
                 languageFrom = "en",
                 languageTo = "ru",
+                category = "Кафе",
             ),
         )
 

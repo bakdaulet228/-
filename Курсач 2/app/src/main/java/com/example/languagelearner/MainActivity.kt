@@ -3,13 +3,14 @@ package com.example.languagelearner
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.lifecycleScope
 import com.example.languagelearner.data.AppDatabase
 import com.example.languagelearner.data.AppRepository
-import com.example.languagelearner.ui.AppNav
+import com.example.languagelearner.ui.LanguageLearnerTheme
+import com.example.languagelearner.ui.RootApp
+import com.example.languagelearner.ui.SettingsViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -26,10 +27,13 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             CompositionLocalProvider(LocalAppRepository provides repo) {
-                MaterialTheme {
-                    Surface {
-                        AppNav()
-                    }
+                val settingsVm: SettingsViewModel = viewModel(factory = SettingsViewModel.factory(repo))
+                val settingsState = settingsVm.state.value
+                LanguageLearnerTheme(
+                    theme = settingsState.theme,
+                    fontScale = settingsState.fontScale,
+                ) {
+                    RootApp()
                 }
             }
         }

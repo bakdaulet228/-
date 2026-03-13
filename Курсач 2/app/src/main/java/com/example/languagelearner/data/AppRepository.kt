@@ -13,6 +13,7 @@ class AppRepository(private val db: AppDatabase) {
     val vocabTotalCount: Flow<Int> = db.vocabDao().totalCount()
     val vocabLearnedCount: Flow<Int> = db.vocabDao().learnedCount()
     val studyLevels: Flow<List<StudyLevel>> = db.studyLevelDao().getAll()
+    val authProfile: Flow<UserProfile?> = db.profileDao().observe()
 
     suspend fun initializeIfNeeded() {
         if (db.profileDao().getOnce() == null) {
@@ -35,6 +36,34 @@ class AppRepository(private val db: AppDatabase) {
         if (current.isLearned) return
         db.vocabDao().update(current.copy(isLearned = true))
         db.profileDao().addXp(xpGain)
+    }
+
+    suspend fun register(name: String, email: String, password: String) {
+        db.profileDao().register(email = email, password = password, name = name)
+    }
+
+    /**
+     * Возвращает true, если логин прошёл успешно.
+     */
+    suspend fun login(email: String, password: String): Boolean {
+        val current = db.profileDao().getOnce() ?: return false
+        val ok = current.email == email && current.password == password
+        if (ok) {
+            db.profileDao().setLoggedIn(true)
+        }
+        return ok
+    }
+
+    suspend fun logout() {
+        db.profileDao().setLoggedIn(false)
+    }
+
+    suspend fun setTheme(theme: String) {
+        db.profileDao().setTheme(theme)
+    }
+
+    suspend fun setFontScale(fontScale: Float) {
+        db.profileDao().setFontScale(fontScale)
     }
 }
 

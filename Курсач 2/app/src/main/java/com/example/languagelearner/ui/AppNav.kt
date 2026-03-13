@@ -12,18 +12,32 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.languagelearner.LocalAppRepository
 
 enum class AppScreen(val route: String, val label: String) {
     Flashcards("flashcards", "Карточки"),
     Phrases("phrases", "Фразы"),
     Grammar("grammar", "Грамматика"),
     Profile("profile", "Профиль"),
+}
+
+@Composable
+fun RootApp() {
+    val authViewModel: AuthViewModel = viewModel(factory = AuthViewModel.factory(LocalAppRepository.current))
+    val authState by authViewModel.state.collectAsState()
+
+    if (authState.isLoggedIn) {
+        AppNav()
+    } else {
+        AuthScreen(vm = authViewModel)
+    }
 }
 
 @Composable

@@ -74,6 +74,22 @@ interface ProfileDao {
 
     @Query("UPDATE user_profile SET name = :name WHERE id = 1")
     suspend fun setName(name: String)
+
+    @Query(
+        "UPDATE user_profile " +
+            "SET email = :email, password = :password, name = :name, isLoggedIn = 1 " +
+            "WHERE id = 1",
+    )
+    suspend fun register(email: String, password: String, name: String)
+
+    @Query("UPDATE user_profile SET isLoggedIn = :loggedIn WHERE id = 1")
+    suspend fun setLoggedIn(loggedIn: Boolean)
+
+    @Query("UPDATE user_profile SET theme = :theme WHERE id = 1")
+    suspend fun setTheme(theme: String)
+
+    @Query("UPDATE user_profile SET fontScale = :fontScale WHERE id = 1")
+    suspend fun setFontScale(fontScale: Float)
 }
 
 @Dao
